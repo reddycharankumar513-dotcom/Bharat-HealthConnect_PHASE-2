@@ -53,14 +53,15 @@ export const LabCatalogPage: React.FC = () => {
     load();
   }, []);
 
-  const categories = ['All', ...Array.from(new Set(tests.map((t) => t.category)))];
+  const categories = ['All', ...Array.from(new Set(tests.map((t) => t.category || 'General')))];
 
   const filteredTests = tests.filter((t) => {
+    const q = searchTerm.toLowerCase();
     const matchesSearch =
-      t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (t.description || '').toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === 'All' || t.category === selectedCategory;
+      (t.name || '').toLowerCase().includes(q) ||
+      ((t as any).code || (t as any).testCode || '').toLowerCase().includes(q) ||
+      (t.description || '').toLowerCase().includes(q);
+    const matchesCategory = selectedCategory === 'All' || (t.category || 'General') === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 

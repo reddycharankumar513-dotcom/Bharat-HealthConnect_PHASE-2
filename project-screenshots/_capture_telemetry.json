@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-12-20T05:09:31.055Z",
+  "prodUrl": "https://bharat-healthconnect.vercel.app",
+  "prodDatabaseAvailable": false,
+  "prodHealthStatus": 200,
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "folder": "01-Landing-Page",
+      "filename": "01-landing-hero-light.png",
+      "route": "/",
+      "status": 503,
+      "url": "https://bharat-healthconnect.vercel.app/api/hospital/discover-nearby?lat=17.4241&lng=78.4125&type=HOSPITAL"
+    },
+    {
+      "folder": "01-Landing-Page",
+      "filename": "06-public-hospitals-prod.png",
+      "route": "/hospitals",
+      "status": 403,
+      "url": "https://www.google.com/maps/embed/v1/place?key=AIzaSyCuyKdnM0sKe_Ng1KplsA_WlJUAHsRc6xY&q=Apollo%20Health%20City%2C%20Jubilee%20Hills%2C%20Hyderabad"
+    },
+    {
+      "folder": "01-Landing-Page",
+      "filename": "07-public-emergency-sos-prod.png",
+      "route": "/emergency",
+      "status": 500,
+      "url": "https://bharat-healthconnect.vercel.app/api/emergency/nearby?lat=17.4156&lng=78.4347&emergencyType=GENERAL_EMERGENCY"
+    },
+    {
+      "folder": "01-Landing-Page",
+      "filename": "07-public-emergency-sos-prod.png",
+      "route": "/emergency",
+      "status": 500,
+      "url": "https://bharat-healthconnect.vercel.app/api/blood-bank/inventory"
+    },
+    {
+      "folder": "01-Landing-Page",
+      "filename": "09-hospitals-directory-seeded.png",
+      "route": "/hospitals",
+      "status": 403,
+      "url": "https://www.google.com/maps/embed/v1/place?key=AIzaSyCuyKdnM0sKe_Ng1KplsA_WlJUAHsRc6xY&q=Apollo%20Health%20City%2C%20Jubilee%20Hills%2C%20Hyderabad"
+    },
+    {
+      "folder": "03-Patient",
+      "filename": "16-patient-admissions-ipd.png",
+      "route": "/patient/admissions",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/admissions"
+    },
+    {
+      "folder": "04-Doctor",
+      "filename": "06-doctor-inpatients-rounds.png",
+      "route": "/doctor/inpatients",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/admissions?status=ADMITTED"
+    },
+    {
+      "folder": "08-IPD-ICU",
+      "filename": "01-ipd-bed-matrix-3d-dashboard.png",
+      "route": "/hospital/beds",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/admissions?status=ADMITTED"
+    },
+    {
+      "folder": "08-IPD-ICU",
+      "filename": "02-ipd-admissions-discharges.png",
+      "route": "/hospital/admissions",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/admissions"
+    },
+    {
+      "folder": "08-IPD-ICU",
+      "filename": "02-ipd-admissions-discharges.png",
+      "route": "/hospital/admissions",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/waiting-list"
+    },
+    {
+      "folder": "08-IPD-ICU",
+      "filename": "03-icu-critical-care-monitoring.png",
+      "route": "/hospital/icu",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/icu-dashboard"
+    },
+    {
+      "folder": "28-Maintenance",
+      "filename": "02-housekeeping-bed-sanitization.png",
+      "route": "/hospital/cleaning",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/cleaning"
+    },
+    {
+      "folder": "07-Nursing",
+      "filename": "01-nurse-clinical-station.png",
+      "route": "/nurse",
+      "status": 404,
+      "url": "http://127.0.0.1:59835/api/beds/admissions?status=ADMITTED"
+    },
+    {
+      "folder": "16-Emergency",
+      "filename": "01-emergency-control-room-command.png",
+      "route": "/emergency/control-room",
+      "status": 403,
+      "url": "https://www.google.com/maps/embed/v1/place?key=AIzaSyCuyKdnM0sKe_Ng1KplsA_WlJUAHsRc6xY&q=28.479499999999998,77.0925"
+    }
+  ],
+  "completedAt": "2026-12-20T05:15:44.918Z",
+  "totalScreenshots": 129,
+  "productionScreenshots": 17,
+  "localDemoScreenshots": 112
+}

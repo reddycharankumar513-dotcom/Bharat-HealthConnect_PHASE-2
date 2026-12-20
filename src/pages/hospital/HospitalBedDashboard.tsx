@@ -377,8 +377,9 @@ export const HospitalBedDashboard: React.FC = () => {
   };
 
   // Helper for status badge styling
-  const getStatusBadge = (status: Bed['status']) => {
-    switch (status) {
+  const getStatusBadge = (status: Bed['status'] | string) => {
+    const normalized = String(status || 'AVAILABLE').toUpperCase();
+    switch (normalized) {
       case 'AVAILABLE':
         return {
           bg: 'bg-emerald-50 text-emerald-700 border-emerald-300 ring-emerald-500/20',
@@ -398,12 +399,14 @@ export const HospitalBedDashboard: React.FC = () => {
           label: 'Reserved'
         };
       case 'CLEANING_REQUIRED':
+      case 'CLEANING':
         return {
           bg: 'bg-orange-50 text-orange-700 border-orange-300 ring-orange-500/20',
           dot: 'bg-orange-500 animate-ping',
           label: 'Cleaning Req.'
         };
       case 'UNDER_MAINTENANCE':
+      case 'MAINTENANCE':
         return {
           bg: 'bg-slate-100 text-slate-700 border-slate-300 ring-slate-500/20',
           dot: 'bg-slate-500',
@@ -414,6 +417,12 @@ export const HospitalBedDashboard: React.FC = () => {
           bg: 'bg-zinc-800 text-zinc-100 border-zinc-700 ring-zinc-500/20',
           dot: 'bg-zinc-400',
           label: 'Blocked'
+        };
+      default:
+        return {
+          bg: 'bg-slate-100 text-slate-700 border-slate-300 ring-slate-500/20',
+          dot: 'bg-slate-500',
+          label: normalized.replace(/_/g, ' ')
         };
     }
   };
