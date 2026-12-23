@@ -4,6 +4,7 @@ import { Navbar } from '../components/common/Navbar';
 import { Sidebar } from '../components/common/Sidebar';
 import { ToastContainer } from '../components/common/ToastContainer';
 import { AIAssistantModal } from '../components/chat/AIAssistantModal';
+import { ModuleOperationalStrip } from '../components/common/ModuleOperationalStrip';
 import { useApp } from '../context/AppContext';
 import { ROLE_LABELS } from '../types';
 import { ChevronRight, Command, PanelLeft, Sparkles, Wifi, WifiOff, X } from 'lucide-react';
@@ -190,6 +191,7 @@ export const AppShell: React.FC = () => {
           </div>
 
           <div className="max-w-full space-y-6">
+            <ModuleOperationalStrip />
             <Outlet />
           </div>
         </main>

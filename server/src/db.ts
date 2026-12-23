@@ -82,6 +82,20 @@ const STATIC_CATALOG_COLLECTIONS = new Set([
   'aiKnowledgeSources',
   'featureFlags',
   'dashboardSummaries',
+  'states',
+  'districts',
+  'mandals',
+  'villages',
+  'healthcareFacilities',
+  'primaryHealthCentres',
+  'communityHealthCentres',
+  'feedbackTemplates',
+  'nationalMetrics',
+  'stateMetrics',
+  'districtMetrics',
+  'mandalMetrics',
+  'facilityMetrics',
+  'moduleHealthStatus',
 ]);
 const catalogTtlCache = new Map<string, { expiresAt: number; docs: Record<string, any>[] }>();
 

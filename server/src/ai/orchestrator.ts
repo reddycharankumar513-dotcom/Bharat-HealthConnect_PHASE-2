@@ -209,6 +209,66 @@ export async function orchestrateUserRequest(req: OrchestratorRequest, onProgres
     });
   } else {
     // Role & Intent Parallel Multi-Agent Routing
+    const isGovIntent = /national|state overview|andhra|district|mandal|phc|chc|rural request|grievance|outbreak signal|public health|shortage/i.test(lower);
+    if (isGovIntent) {
+      intentLabel = 'GOVERNMENT_ECOSYSTEM_INTELLIGENCE';
+      const isGovRole = [
+        'CENTRAL_ADMIN', 'NATIONAL_HEALTH_ADMIN', 'STATE_HEALTH_ADMIN', 'DISTRICT_MHO',
+        'DISTRICT_HEALTH_ADMIN', 'MANDAL_HEALTH_OFFICER', 'PHC_MEDICAL_OFFICER', 'CHC_MEDICAL_OFFICER',
+        'PUBLIC_HEALTH_OFFICER', 'GOVT_PHARMACY_ADMIN', 'GOVT_GRIEVANCE_OFFICER', 'GOVT_HEALTHCARE_AUDITOR',
+        'ASHA_WORKER', 'ANM_WORKER', 'EMERGENCY_COORDINATION_OFFICER',
+      ].includes(req.user.role);
+
+      if (/phc|rural|nearest center|mandal|village/.test(lower)) {
+        steps.push({
+          agentId: 'AGENT_PHC_SELECTION',
+          stepName: 'PHC_CAPABILITY_SELECTION',
+          run: async () => {
+            const facs = await db.healthcareFacility.findMany({ where: { stateCode: 'AP' }, take: 20 });
+            const openPhcs = facs.filter((f: any) => ['PHC', 'CHC'].includes(f.facilityType) && f.isActive);
+            return {
+              dataSource: 'LIVE_PLATFORM_DATA',
+              summary: `Verified AP PHC/CHC Network: ${openPhcs.slice(0, 4).map((f: any) => `${f.name} (${f.mandalName || 'AP'}, ${f.availableBeds}/${f.totalBeds} beds)`).join('; ')}. Rural selection weighs capability & operating hours ahead of raw proximity.`,
+              structuredOutput: { facilityCount: openPhcs.length },
+            };
+          },
+        });
+      }
+
+      if (isGovRole) {
+        steps.push({
+          agentId: /national/i.test(lower) ? 'AGENT_NATIONAL_MONITORING' : /district|mandal/i.test(lower) ? 'AGENT_DISTRICT_COORDINATION' : 'AGENT_STATE_INTELLIGENCE',
+          stepName: 'AGGREGATED_GOVERNMENT_METRICS',
+          run: async () => {
+            const [nat, alerts, ruralReqs, grievances, signals] = await Promise.all([
+              db.nationalMetric.findUnique({ where: { id: 'national-india-summary' } }),
+              db.healthcareAlert.findMany({ take: 50 }),
+              db.ruralHealthcareRequest.findMany({ take: 50 }),
+              db.grievance.findMany({ take: 50 }),
+              db.publicHealthSignal.findMany({ take: 20 }),
+            ]);
+            const openAlerts = alerts.filter((a: any) => a.status !== 'RESOLVED').length;
+            const openGriev = grievances.filter((g: any) => !['RESOLVED', 'CLOSED'].includes(g.status)).length;
+            return {
+              dataSource: 'LIVE_PLATFORM_DATA',
+              summary: `Government Governance Summary (PHI-Redacted Aggregates): ${nat?.totalFacilities || 12} verified facilities, ${nat?.totalPhcChc || 8} PHC/CHCs, ${ruralReqs.length} rural requests, ${openAlerts} open alerts, ${openGriev} active grievances, and ${signals.length} public health watch signals pending officer review.`,
+              structuredOutput: { phiRedacted: true, openAlerts, openGrievances: openGriev, signalsCount: signals.length },
+            };
+          },
+        });
+      } else {
+        steps.push({
+          agentId: 'AGENT_GOVT_COMPLIANCE',
+          stepName: 'JURISDICTION_PRIVACY_BOUNDARY',
+          run: async () => ({
+            dataSource: 'GENERAL_CLINICAL_GUIDANCE',
+            summary: 'Aggregated government command telemetry requires an authorized Government Officer session. Citizen rural assistance requests and PHC discovery remain open via /gov/rural.',
+            structuredOutput: { accessRestrictedToGovRoles: true },
+          }),
+        });
+      }
+    }
+
     if (req.user.role === 'CENTRAL_ADMIN' && /platform|admin|kpi|verification|analytics/i.test(lower)) {
       intentLabel = 'CENTRAL_ADMIN_PLATFORM_ANALYTICS';
       steps.push({

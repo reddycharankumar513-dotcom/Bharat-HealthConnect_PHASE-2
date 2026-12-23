@@ -13,7 +13,42 @@ export const ALL_ROLES = [
   'SUPPLIER',
   'AMBULANCE_OPERATOR',
   'BLOOD_BANK_ADMIN',
-  'INSURANCE_ADMIN'
+  'INSURANCE_ADMIN',
+  // Phase 2+ Government & Community Healthcare Hierarchy Roles
+  'NATIONAL_HEALTH_ADMIN',
+  'STATE_HEALTH_ADMIN',
+  'DISTRICT_MHO',
+  'DISTRICT_HEALTH_ADMIN',
+  'MANDAL_HEALTH_OFFICER',
+  'PHC_MEDICAL_OFFICER',
+  'CHC_MEDICAL_OFFICER',
+  'PUBLIC_HEALTH_OFFICER',
+  'ASHA_WORKER',
+  'ANM_WORKER',
+  'GOVT_PHARMACY_ADMIN',
+  'GOVT_GRIEVANCE_OFFICER',
+  'GOVT_HEALTHCARE_AUDITOR',
+  'EMERGENCY_COORDINATION_OFFICER'
+] as const;
+
+export const GOVERNMENT_ADMIN_ROLES = [
+  'NATIONAL_HEALTH_ADMIN',
+  'STATE_HEALTH_ADMIN',
+  'DISTRICT_MHO',
+  'DISTRICT_HEALTH_ADMIN',
+  'MANDAL_HEALTH_OFFICER',
+  'PUBLIC_HEALTH_OFFICER',
+  'GOVT_PHARMACY_ADMIN',
+  'GOVT_GRIEVANCE_OFFICER',
+  'GOVT_HEALTHCARE_AUDITOR',
+  'EMERGENCY_COORDINATION_OFFICER'
+] as const;
+
+export const COMMUNITY_CLINICAL_ROLES = [
+  'PHC_MEDICAL_OFFICER',
+  'CHC_MEDICAL_OFFICER',
+  'ASHA_WORKER',
+  'ANM_WORKER'
 ] as const;
 
 export type SystemRole = (typeof ALL_ROLES)[number];
@@ -278,6 +313,235 @@ export const ROLE_MATRIX: Record<SystemRole, RoleMetadata> = {
       'insurance.manage',
       'insurance.policies_verify',
       'insurance.claims_adjudicate'
+    ]
+  },
+  NATIONAL_HEALTH_ADMIN: {
+    code: 'NATIONAL_HEALTH_ADMIN',
+    name: 'National Healthcare Administrator',
+    description: 'National aggregated command monitoring across states, PHCs/CHCs, grievances, and public health signals (no bulk PHI access).',
+    isPrivileged: true,
+    redirectUrl: '/gov/national',
+    frontendRole: 'gov_national',
+    permissions: [
+      'gov.national.read',
+      'gov.state.read',
+      'gov.district.read',
+      'gov.mandal.read',
+      'gov.facility.read',
+      'gov.alerts.manage',
+      'gov.grievances.manage',
+      'gov.reports.export',
+      'gov.monitoring.read'
+    ]
+  },
+  STATE_HEALTH_ADMIN: {
+    code: 'STATE_HEALTH_ADMIN',
+    name: 'State Healthcare Administrator',
+    description: 'State-level command monitoring across districts, mandals, government hospitals, PHCs, and emergency logistics.',
+    isPrivileged: true,
+    redirectUrl: '/gov/state',
+    frontendRole: 'gov_state',
+    permissions: [
+      'gov.state.read',
+      'gov.district.read',
+      'gov.mandal.read',
+      'gov.facility.read',
+      'gov.alerts.manage',
+      'gov.grievances.manage',
+      'gov.reports.export',
+      'gov.monitoring.read'
+    ]
+  },
+  DISTRICT_MHO: {
+    code: 'DISTRICT_MHO',
+    name: 'District Medical and Health Officer',
+    description: 'District clinical supervision, PHC/CHC alert escalation, maternal/immunization monitoring, and outbreak signal review.',
+    isPrivileged: true,
+    redirectUrl: '/gov/district',
+    frontendRole: 'gov_district',
+    permissions: [
+      'gov.district.read',
+      'gov.mandal.read',
+      'gov.facility.read',
+      'gov.rural.acknowledge',
+      'gov.rural.assign',
+      'gov.alerts.manage',
+      'gov.grievances.manage',
+      'gov.reports.export',
+      'gov.monitoring.read'
+    ]
+  },
+  DISTRICT_HEALTH_ADMIN: {
+    code: 'DISTRICT_HEALTH_ADMIN',
+    name: 'District Healthcare Administrator',
+    description: 'District hospital capacity, pharmacy stockouts, grievance assignment, and facility verification.',
+    isPrivileged: true,
+    redirectUrl: '/gov/district',
+    frontendRole: 'gov_district',
+    permissions: [
+      'gov.district.read',
+      'gov.mandal.read',
+      'gov.facility.read',
+      'gov.rural.assign',
+      'gov.alerts.manage',
+      'gov.grievances.manage',
+      'gov.reports.export',
+      'gov.monitoring.read'
+    ]
+  },
+  MANDAL_HEALTH_OFFICER: {
+    code: 'MANDAL_HEALTH_OFFICER',
+    name: 'Mandal Healthcare Officer',
+    description: 'Block/Mandal PHC and Ayushman Arogya Mandir supervision, rural request escalation, and grievance resolution.',
+    isPrivileged: true,
+    redirectUrl: '/gov/district',
+    frontendRole: 'gov_mandal',
+    permissions: [
+      'gov.mandal.read',
+      'gov.facility.read',
+      'gov.rural.acknowledge',
+      'gov.rural.assign',
+      'gov.alerts.manage',
+      'gov.grievances.manage',
+      'gov.reports.export'
+    ]
+  },
+  PHC_MEDICAL_OFFICER: {
+    code: 'PHC_MEDICAL_OFFICER',
+    name: 'PHC Medical Officer',
+    description: 'Primary Health Centre intake, rural patient alert acknowledgement, ASHA task assignment, and CHC referrals.',
+    isPrivileged: true,
+    redirectUrl: '/gov/phc',
+    frontendRole: 'phc_officer',
+    permissions: [
+      'gov.facility.read',
+      'gov.rural.acknowledge',
+      'gov.rural.assign',
+      'gov.rural.refer',
+      'gov.rural.complete',
+      'gov.alerts.manage',
+      'doctor.consult'
+    ]
+  },
+  CHC_MEDICAL_OFFICER: {
+    code: 'CHC_MEDICAL_OFFICER',
+    name: 'CHC Medical Officer',
+    description: 'Community Health Centre referral intake, maternal/emergency stabilization, and district escalation.',
+    isPrivileged: true,
+    redirectUrl: '/gov/phc',
+    frontendRole: 'chc_officer',
+    permissions: [
+      'gov.facility.read',
+      'gov.rural.acknowledge',
+      'gov.rural.assign',
+      'gov.rural.refer',
+      'gov.rural.complete',
+      'gov.alerts.manage',
+      'doctor.consult'
+    ]
+  },
+  PUBLIC_HEALTH_OFFICER: {
+    code: 'PUBLIC_HEALTH_OFFICER',
+    name: 'Public Health Officer',
+    description: 'De-identified epidemiological trend surveillance, vaccination coverage, and syndromic signal evaluation.',
+    isPrivileged: true,
+    redirectUrl: '/gov/state',
+    frontendRole: 'public_health',
+    permissions: [
+      'gov.state.read',
+      'gov.district.read',
+      'gov.mandal.read',
+      'gov.signals.review',
+      'gov.reports.export',
+      'gov.monitoring.read'
+    ]
+  },
+  ASHA_WORKER: {
+    code: 'ASHA_WORKER',
+    name: 'ASHA Community Health Worker',
+    description: 'Village household visits, assisted registration, rural assistance requests, maternal/child follow-ups, and offline sync.',
+    isPrivileged: true,
+    redirectUrl: '/asha',
+    frontendRole: 'asha',
+    permissions: [
+      'rural.visit.manage',
+      'rural.request.create',
+      'rural.referral.create',
+      'rural.offline.sync',
+      'emergency.sos'
+    ]
+  },
+  ANM_WORKER: {
+    code: 'ANM_WORKER',
+    name: 'ANM (Auxiliary Nurse Midwife)',
+    description: 'Sub-centre immunization tracking, maternal antenatal follow-ups, PHC escalation, and offline synchronization.',
+    isPrivileged: true,
+    redirectUrl: '/asha',
+    frontendRole: 'anm',
+    permissions: [
+      'rural.visit.manage',
+      'rural.request.create',
+      'rural.referral.create',
+      'rural.offline.sync',
+      'vitals.record',
+      'emergency.sos'
+    ]
+  },
+  GOVT_PHARMACY_ADMIN: {
+    code: 'GOVT_PHARMACY_ADMIN',
+    name: 'Government Pharmacy Administrator',
+    description: 'Essential drug list monitoring across PHCs/CHCs, state store stockouts, and expiry governance.',
+    isPrivileged: true,
+    redirectUrl: '/pharmacy/admin',
+    frontendRole: 'gov_pharmacy',
+    permissions: [
+      'gov.state.read',
+      'gov.district.read',
+      'pharmacy.manage',
+      'pharmacy.inventory',
+      'gov.alerts.manage',
+      'gov.reports.export'
+    ]
+  },
+  GOVT_GRIEVANCE_OFFICER: {
+    code: 'GOVT_GRIEVANCE_OFFICER',
+    name: 'Government Grievance Officer',
+    description: 'Multi-tier grievance intake, department routing, SLA tracking, corrective action verification, and citizen resolution.',
+    isPrivileged: true,
+    redirectUrl: '/gov/grievances',
+    frontendRole: 'gov_grievance',
+    permissions: [
+      'gov.grievances.manage',
+      'gov.feedback.read',
+      'gov.reports.export',
+      'disputes.manage'
+    ]
+  },
+  GOVT_HEALTHCARE_AUDITOR: {
+    code: 'GOVT_HEALTHCARE_AUDITOR',
+    name: 'Government Healthcare Auditor',
+    description: 'Read-only access to redacted audit trails, facility verification logs, quota telemetry, and privacy governance compliance.',
+    isPrivileged: true,
+    redirectUrl: '/admin/audit',
+    frontendRole: 'gov_auditor',
+    permissions: [
+      'audit.read',
+      'gov.monitoring.read',
+      'gov.reports.export'
+    ]
+  },
+  EMERGENCY_COORDINATION_OFFICER: {
+    code: 'EMERGENCY_COORDINATION_OFFICER',
+    name: 'Emergency Coordination Officer',
+    description: '108/112 emergency oversight, inter-district ambulance reallocation, and hospital ED readiness monitoring.',
+    isPrivileged: true,
+    redirectUrl: '/emergency/control-room',
+    frontendRole: 'gov_emergency',
+    permissions: [
+      'emergency.dispatch',
+      'gov.alerts.manage',
+      'gov.state.read',
+      'gov.district.read'
     ]
   }
 };

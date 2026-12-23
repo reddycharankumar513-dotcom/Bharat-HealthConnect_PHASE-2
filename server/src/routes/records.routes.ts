@@ -560,8 +560,19 @@ router.get('/patients/:id/records', authenticateToken, async (req: Authenticated
     const isAdmin = req.user!.role === 'CENTRAL_ADMIN';
 
     if (!isOwner && !isAdmin) {
-      if (!['DOCTOR', 'NURSE', 'HOSPITAL_ADMIN'].includes(req.user!.role)) {
-        res.status(403).json({ success: false, message: 'Forbidden: Only owning patient or consented clinician may inspect these records.' });
+      if (!['DOCTOR', 'NURSE', 'HOSPITAL_ADMIN', 'PHC_MEDICAL_OFFICER', 'CHC_MEDICAL_OFFICER'].includes(req.user!.role)) {
+        await recordAuditEvent({
+          userId: req.user!.id,
+          userRole: req.user!.role,
+          action: 'UNAUTHORIZED_PHI_ACCESS_BLOCKED',
+          resource: 'UNIFIED_PHR',
+          resourceId: patient.id,
+          outcome: 'DENIED',
+          correlationId: String(req.headers['x-request-id'] || ''),
+          ipAddress: req.ip || null,
+          details: { reason: 'Administrative/government roles cannot inspect individual clinical PHI records without patient care consent' },
+        });
+        res.status(403).json({ success: false, message: 'Forbidden: Government and administrative oversight roles only view aggregated metrics. Only owning patient or consented treating clinician may inspect individual PHI.' });
         return;
       }
       const consent = await findActiveConsentBetween(patient.userId, req.user!.id);

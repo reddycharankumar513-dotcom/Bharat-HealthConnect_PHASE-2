@@ -46,3 +46,30 @@
 | Method & Path | Role Access | Description |
 |---|---|---|
 | `POST /api/emergency/sos` | **Public (No login/payment)** | Captures GPS/manual location, discovers nearest verified ambulances, sends operator alerts |
+
+### 6. Government Command & Analytics (`/api/v1/government/*`)
+| Method & Path | Role Access | Description |
+|---|---|---|
+| `GET /api/v1/government/national/overview` | `NATIONAL_HEALTH_ADMIN`, `STATE_HEALTH_ADMIN`, `PUBLIC_HEALTH_OFFICER`, Auditor, Central Admin | PHI-redacted India-wide state aggregates & facility/resource summary |
+| `GET /api/v1/government/states/:stateId/overview` | Jurisdiction-scoped Govt Roles | District performance, mandal accessibility & resource recommendations (`AP` Pilot supported) |
+| `GET /api/v1/government/districts/:districtId/overview` | Jurisdiction-scoped Govt Roles | District facilities, pending PHC requests, alerts, grievances & ASHA visits |
+| `GET /api/v1/government/mandals/:mandalId/overview` | Jurisdiction-scoped Govt Roles | Block/Mandal villages, PHCs/sub-centres & rural outreach ledger |
+| `GET /api/v1/government/facilities/:facilityId/overview` | Jurisdiction-scoped Govt Roles | Verified facility profile, bed/staff readiness & module telemetry |
+| `GET /api/v1/government/public-health/signals` & `POST .../review` | Public Health Officer / DMHO | Watch signals clearly marked pending epidemiologist review (never unverified outbreaks) |
+| `GET /api/v1/government/forecasting` & `GET .../reports/export` | Jurisdiction-scoped Govt Roles | Chronological 7-day baseline forecast & configurable CSV / Excel (`.xls`) / PDF exports |
+
+### 7. Rural Healthcare, PHC Alerts & ASHA Offline Sync (`/api/v1/rural/*`)
+| Method & Path | Role Access | Description |
+|---|---|---|
+| `GET /api/v1/rural/facilities/nearby` | Public | Geohash + capability + operating hours + freshness intelligent PHC selection |
+| `POST /api/v1/rural/requests` | Authenticated | Creates `BHC-RUR-*`, checks deterministic `108/112` urgency & sends tracked PHC alert |
+| `POST /api/v1/rural/requests/:id/acknowledge` / `assign` / `refer` / `escalate` / `complete` | PHC/CHC/District/ASHA | Full 13-stage lifecycle & escalation workflow |
+| `GET /api/v1/rural/asha/workspace`, `POST .../visits`, `POST .../sync` | `ASHA_WORKER`, `ANM_WORKER`, PHC MO | Mobile-first household visit tracking & idempotent IndexedDB/SQLite offline batch sync |
+
+### 8. Unified Alerts, Module Feedback NLP, Grievances & Monitoring (`/api/v1/*`)
+| Method & Path | Role Access | Description |
+|---|---|---|
+| `GET / POST /api/v1/alerts`, `POST .../acknowledge` / `assign` / `resolve` | Authorized Officers | Deduplicated 18-category operational alert engine with channel delivery ledger |
+| `GET /api/v1/feedback/templates/:moduleId`, `POST /api/v1/feedback`, `GET .../analytics`, `PATCH .../review` | Authenticated / Officers | Module-specific feedback (`en`/`hi`/`te`/code-mixed `te-en` NLP) & human review override |
+| `GET / POST /api/v1/grievances`, `POST .../assign` / `escalate` / `resolve` / `reopen` | Authenticated / Officers | 5-tier escalation (`DEPARTMENT -> NATIONAL`) with corrective audit trail |
+| `GET /api/v1/monitoring/stream` / `modules` / `resources` / `database` / `integrations` | Authenticated / Officers | SSE real-time updates, 28+ module health/freshness matrix, DB quota telemetry & external adapter readiness |

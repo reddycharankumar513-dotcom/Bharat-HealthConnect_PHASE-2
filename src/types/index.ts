@@ -13,7 +13,20 @@ export type UserRole =
   | 'ambulance'
   | 'blood_bank'
   | 'insurance'
-  | 'admin';
+  | 'admin'
+  | 'gov_national'
+  | 'gov_state'
+  | 'gov_district'
+  | 'gov_mandal'
+  | 'phc_officer'
+  | 'chc_officer'
+  | 'public_health'
+  | 'asha'
+  | 'anm'
+  | 'gov_pharmacy'
+  | 'gov_grievance'
+  | 'gov_auditor'
+  | 'gov_emergency';
 
 export interface AuthSessionUser {
   id: string;
@@ -30,6 +43,12 @@ export interface AuthSessionUser {
   pharmacyId?: string | null;
   laboratoryId?: string | null;
   supplierId?: string | null;
+  scopeState?: string | null;
+  scopeDistrict?: string | null;
+  scopeMandal?: string | null;
+  scopeVillage?: string | null;
+  scopeFacilityId?: string | null;
+  jurisdictionLevel?: string | null;
 }
 
 export const BACKEND_TO_FRONTEND_ROLE: Record<string, UserRole> = {
@@ -48,6 +67,20 @@ export const BACKEND_TO_FRONTEND_ROLE: Record<string, UserRole> = {
   AMBULANCE_OPERATOR: 'ambulance',
   BLOOD_BANK_ADMIN: 'blood_bank',
   INSURANCE_ADMIN: 'insurance',
+  NATIONAL_HEALTH_ADMIN: 'gov_national',
+  STATE_HEALTH_ADMIN: 'gov_state',
+  DISTRICT_MHO: 'gov_district',
+  DISTRICT_HEALTH_ADMIN: 'gov_district',
+  MANDAL_HEALTH_OFFICER: 'gov_mandal',
+  PHC_MEDICAL_OFFICER: 'phc_officer',
+  CHC_MEDICAL_OFFICER: 'chc_officer',
+  PUBLIC_HEALTH_OFFICER: 'public_health',
+  ASHA_WORKER: 'asha',
+  ANM_WORKER: 'anm',
+  GOVT_PHARMACY_ADMIN: 'gov_pharmacy',
+  GOVT_GRIEVANCE_OFFICER: 'gov_grievance',
+  GOVT_HEALTHCARE_AUDITOR: 'gov_auditor',
+  EMERGENCY_COORDINATION_OFFICER: 'gov_emergency',
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {
@@ -66,6 +99,19 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   blood_bank: 'Blood Bank Admin',
   insurance: 'Insurance Admin',
   admin: 'Central Admin',
+  gov_national: 'National Health Admin',
+  gov_state: 'State Health Admin',
+  gov_district: 'District MHO / Admin',
+  gov_mandal: 'Mandal Health Officer',
+  phc_officer: 'PHC Medical Officer',
+  chc_officer: 'CHC Medical Officer',
+  public_health: 'Public Health Officer',
+  asha: 'ASHA Worker',
+  anm: 'ANM Worker',
+  gov_pharmacy: 'Govt Pharmacy Admin',
+  gov_grievance: 'Govt Grievance Officer',
+  gov_auditor: 'Govt Healthcare Auditor',
+  gov_emergency: 'Emergency Coordination Officer',
 };
 
 export type Language = 'en' | 'hi' | 'te' | 'ta' | 'kn';

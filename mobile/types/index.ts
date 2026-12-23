@@ -104,7 +104,7 @@ export interface OfflineSyncItem {
   method: 'POST' | 'PUT' | 'PATCH';
   endpoint: string;
   payloadJson: string;
-  category: 'APPOINTMENT_REQUEST' | 'EMERGENCY_SOS' | 'VITALS_LOG' | 'CONSENT_UPDATE';
+  category: 'APPOINTMENT_REQUEST' | 'EMERGENCY_SOS' | 'VITALS_LOG' | 'CONSENT_UPDATE' | 'RURAL_REQUEST' | 'HOUSEHOLD_VISIT';
   status: 'PENDING' | 'SYNCED' | 'CONFLICT' | 'FAILED';
   attempts: number;
   lastError?: string | null;

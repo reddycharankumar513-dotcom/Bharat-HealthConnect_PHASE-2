@@ -12,6 +12,8 @@ interface SyncStoreState {
   refreshQueue: () => Promise<void>;
   enqueueAppointmentDraft: (payload: { doctorId: string; hospitalId?: string; date: string; timeSlot: string; symptoms?: string }) => Promise<OfflineSyncItem>;
   enqueueVitalsLog: (payload: Record<string, unknown>) => Promise<OfflineSyncItem>;
+  enqueueRuralRequest: (payload: { citizenName: string; contactMethod: string; category: string; symptomsSummary: string; villageName?: string; preferredLanguage?: string }) => Promise<OfflineSyncItem>;
+  enqueueAshaVisit: (payload: { citizenFirstName: string; visitCategory: string; villageName?: string; notes?: string }) => Promise<OfflineSyncItem>;
   processSyncQueue: () => Promise<{ synced: number; conflicts: number; failed: number }>;
 }
 
@@ -63,6 +65,44 @@ export const useSyncStore = create<SyncStoreState>((set, get) => ({
         summary: JSON.stringify(payload),
       }),
       category: 'VITALS_LOG',
+      status: 'PENDING',
+      attempts: 0,
+      lastError: null,
+      createdAt: new Date().toISOString(),
+    };
+    await enqueueOfflineOperation(item);
+    await get().refreshQueue();
+    return item;
+  },
+
+  enqueueRuralRequest: async (payload) => {
+    const id = makeUuid();
+    const item: OfflineSyncItem = {
+      id,
+      idempotencyKey: `off-rur-${id}`,
+      method: 'POST',
+      endpoint: '/v1/rural/requests',
+      payloadJson: JSON.stringify({ ...payload, offlineClientRequestId: `off-rur-${id}` }),
+      category: 'RURAL_REQUEST',
+      status: 'PENDING',
+      attempts: 0,
+      lastError: null,
+      createdAt: new Date().toISOString(),
+    };
+    await enqueueOfflineOperation(item);
+    await get().refreshQueue();
+    return item;
+  },
+
+  enqueueAshaVisit: async (payload) => {
+    const id = makeUuid();
+    const item: OfflineSyncItem = {
+      id,
+      idempotencyKey: `off-asha-${id}`,
+      method: 'POST',
+      endpoint: '/v1/rural/asha/visits',
+      payloadJson: JSON.stringify({ ...payload, offlineClientVisitId: `off-asha-${id}` }),
+      category: 'HOUSEHOLD_VISIT',
       status: 'PENDING',
       attempts: 0,
       lastError: null,

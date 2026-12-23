@@ -8,6 +8,14 @@ import hospitalRoutes from './hospital.routes.js';
 import categoryRoutes, { getDoctorAvailabilityHandler } from './category.routes.js';
 import aiRoutes from './ai.routes.js';
 import notificationRoutes from './notification.routes.js';
+import governmentRoutes from './government.routes.js';
+import ruralRoutes from './rural.routes.js';
+import {
+  alertsRouter,
+  feedbackRouter,
+  grievancesRouter,
+  monitoringRouter,
+} from './alertsFeedbackGrievances.routes.js';
 
 const router = Router();
 
@@ -36,6 +44,12 @@ router.use('/fhir', interopRoutes);
 router.use('/interoperability', interopRoutes);
 router.use('/ai', aiRoutes);
 router.use('/notifications', notificationRoutes);
+router.use('/government', governmentRoutes);
+router.use('/rural', ruralRoutes);
+router.use('/alerts', alertsRouter);
+router.use('/feedback', feedbackRouter);
+router.use('/grievances', grievancesRouter);
+router.use('/monitoring', monitoringRouter);
 
 // Direct /api/v1/patients/:id/records mount
 router.get('/patients/:id/records', (req, res, next) => {

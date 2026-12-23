@@ -62,6 +62,12 @@ export const LoginPage: React.FC = () => {
     { role: 'ambulance', label: 'Ambulance Ops', email: 'ambulance@bharathealth.in', icon: <Siren className="w-4 h-4 text-rose-600" />, desc: '108 Rapid SOS Dispatch' },
     { role: 'blood_bank', label: 'Blood Bank Admin', email: 'bloodbank@bharathealth.in', icon: <Droplets className="w-4 h-4 text-red-600" />, desc: 'Component stock & donors' },
     { role: 'insurance', label: 'Insurance Admin', email: 'insurance@bharathealth.in', icon: <ShieldCheck className="w-4 h-4 text-emerald-700" />, desc: 'PM-JAY & TPA adjudication' },
+    { role: 'gov_national', label: 'National Gov Admin', email: 'national.admin@gov.bharathealth.in', icon: <ShieldCheck className="w-4 h-4 text-blue-700" />, desc: 'India-wide command overview' },
+    { role: 'gov_state', label: 'AP State Health Admin', email: 'ap.state.admin@gov.bharathealth.in', icon: <Building2 className="w-4 h-4 text-teal-700" />, desc: 'Andhra Pradesh Command Centre' },
+    { role: 'gov_district', label: 'Guntur DMHO', email: 'dmho.guntur@gov.bharathealth.in', icon: <Stethoscope className="w-4 h-4 text-cyan-700" />, desc: 'Guntur Pilot District Ops' },
+    { role: 'phc_officer', label: 'PHC Medical Officer', email: 'mo.chinakakani@gov.bharathealth.in', icon: <Stethoscope className="w-4 h-4 text-emerald-700" />, desc: 'PHC Chinakakani Alert Desk' },
+    { role: 'asha', label: 'ASHA Field Worker', email: 'asha.chinakakani@gov.bharathealth.in', icon: <HeartPulse className="w-4 h-4 text-rose-600" />, desc: 'Village offline visits & care' },
+    { role: 'gov_grievance', label: 'Govt Grievance Officer', email: 'grievance.ap@gov.bharathealth.in', icon: <ClipboardList className="w-4 h-4 text-amber-700" />, desc: 'Escalation & feedback NLP' },
   ];
 
   const attemptPasswordLogin = async () => {

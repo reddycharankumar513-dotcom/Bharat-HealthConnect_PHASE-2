@@ -33,7 +33,10 @@ Bharat HealthConnect is a centralized digital healthcare platform that unifies p
 - Prescription upload required for prescription-only items.
 - Order tracking milestones: `Pending` ➔ `Pharmacy Review` ➔ `Confirmed` ➔ `Preparing` ➔ `Dispatched` ➔ `Delivered` (with reservation release on rejection/cancellation).
 
-### 5. 👥 9 Dedicated Role-Based Portals (`/roles` & `/login`)
+### 5. 👥 Dedicated Role-Based & Government Hierarchy Portals (`/roles` & `/login`)
+- **National & State Government Command Centres** (`/gov/national`, `/gov/state`): Interactive SVG India state map & drilldown (`India -> State -> District -> Mandal -> Facility`), Andhra Pradesh pilot monitoring, review-gated syndromic signals, and CSV/Excel/PDF reports with strict PHI-redaction enforcement.
+- **District, Mandal, PHC & ASHA Field Operations** (`/gov/district`, `/gov/phc`, `/gov/rural`, `/asha`): Geohash + capability intelligent PHC routing, non-blocking `108/112` urgency rules, tracked PHC alert escalation, mobile-first `360px` ASHA/ANM console with IndexedDB & SQLite offline sync.
+- **Unified Alerts, Multilingual Feedback NLP & Grievances** (`/gov/grievances`, `/gov/monitoring`): Event-driven outbox/SSE health bar across all 28+ clinical/governance portals, English/Hindi/Telugu/code-mixed feedback NLP, 5-tier grievance escalation, and honest external government adapter registry (`NOT_CONFIGURED`/`SANDBOX_AVAILABLE`).
 - **Central Platform Administrator** (`/admin`): Macro national telemetry, provider license verification (hospitals, doctors, pharmacies, labs, suppliers), audit logs, and dispute redressal.
 - **Hospital Administrator** (`/hospital`): ICU & bed occupancy monitoring, department analytics, staff access control, and grievance management.
 - **Doctor Portal** (`/doctor`): Daily schedule, OPD patient queue, digital prescription generator, and diagnostic test referral interface.

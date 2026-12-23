@@ -13,6 +13,7 @@ import { seedOperationsEmergencyAndBilling } from './operations.seed.js';
 import { seedMedicalRecordsAndNotifications } from './medicalRecords.seed.js';
 import { seedConsentAndFhirRecords } from './consent.seed.js';
 import { seedAiAndGovernance } from './ai.seed.js';
+import { seedGovernmentEcosystem } from './government.seed.js';
 import { validateSeedIntegrity, ValidationReport } from './validateSeed.js';
 import { backfillMissingReferenceNumbers } from '../services/uniqueIdService.js';
 import { getFirebaseDiagnostics } from '../services/firebaseAdmin.js';
@@ -44,6 +45,7 @@ export async function runModularSeed(profile: SeedProfile = 'standard'): Promise
   await seedMedicalRecordsAndNotifications(ctx);
   await seedConsentAndFhirRecords(ctx);
   await seedAiAndGovernance(ctx);
+  await seedGovernmentEcosystem(ctx);
 
   await backfillMissingReferenceNumbers().catch(() => {});
   const validation = await validateSeedIntegrity();

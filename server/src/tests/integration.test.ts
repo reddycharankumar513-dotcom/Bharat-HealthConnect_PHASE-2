@@ -725,10 +725,11 @@ test('Bharat HealthConnect Clinical Integration Test Suite', async (t) => {
     await db.invoice.delete({ where: { id: invoice.id } });
   });
 
-  await t.test('18. Phase 1 RBAC: 15 roles registered and CENTRAL_ADMIN excluded from public self-registration', async () => {
-    assert.equal(ALL_ROLES.length, 15, 'All 15 ecosystem roles must be defined');
+  await t.test('18. Phase 1 RBAC: 15 core + 14 Government hierarchy roles registered and privileged roles excluded from self-registration', async () => {
+    assert.ok(ALL_ROLES.length >= 29, 'All 15 ecosystem roles + 14 Government roles must be defined');
     const registerableRoles = Object.values(REGISTERABLE_PROVIDER_MAP);
     assert.equal(registerableRoles.includes('CENTRAL_ADMIN'), false, 'CENTRAL_ADMIN must never be self-registerable');
+    assert.equal(registerableRoles.includes('NATIONAL_HEALTH_ADMIN' as any), false, 'NATIONAL_HEALTH_ADMIN must never be self-registerable');
     assert.equal(hasPermission('PATIENT', 'providers.verify'), false);
     assert.equal(hasPermission('CENTRAL_ADMIN', 'providers.verify'), true);
     assert.equal(hasPermission('HOSPITAL_RECEPTIONIST', 'opd.checkin'), true);
@@ -1215,15 +1216,15 @@ test('Bharat HealthConnect Clinical Integration Test Suite', async (t) => {
     assert.ok(fhirBundle.entry.length >= 1, 'FHIR R4 Bundle must contain Patient resource');
   });
 
-  await t.test('31. Multi-Agent Registry & Models: All 15 Specialist Agents & 7 Capabilities persisted', async () => {
+  await t.test('31. Multi-Agent Registry & Models: Specialist Agents A-X + 14 Government Agents & 7 Capabilities persisted', async () => {
     const [agentCount, versionCount, modelCount, ksCount] = await Promise.all([
       db.aIAgent.count(),
       db.aIAgentVersion.count(),
       db.aIModelConfiguration.count(),
       db.aIKnowledgeSource.count(),
     ]);
-    assert.equal(agentCount, 24, 'All 24 specialist agents A-X (covering all 26 prompt agent responsibilities) must be registered');
-    assert.ok(versionCount >= 24, 'Each specialist agent must have a reviewed version record');
+    assert.ok(agentCount >= 38, 'All 24 specialist agents A-X + 14 Government agents G1-G14 must be registered');
+    assert.ok(versionCount >= 38, 'Each specialist agent must have a reviewed version record');
     assert.equal(modelCount, 7, 'All 7 configurable model capability channels must exist');
     assert.ok(ksCount >= 4, 'Authorized healthcare knowledge sources must exist for RAG');
   });

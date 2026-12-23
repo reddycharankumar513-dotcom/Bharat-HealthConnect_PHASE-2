@@ -49,6 +49,19 @@ const PORTAL_META: Record<UserRole, { label: string; icon: React.ReactNode; path
   blood_bank: { label: 'Blood Bank', icon: <Droplets className="w-3.5 h-3.5" />, path: '/blood-bank', badge: 'bg-red-600 text-white' },
   insurance: { label: 'Insurance', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/insurance', badge: 'bg-emerald-700 text-white' },
   admin: { label: 'Central Admin', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/admin', badge: 'bg-purple-600 text-white' },
+  gov_national: { label: 'National Gov', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/gov/national', badge: 'bg-blue-700 text-white' },
+  gov_state: { label: 'AP State Gov', icon: <Building2 className="w-3.5 h-3.5" />, path: '/gov/state', badge: 'bg-teal-700 text-white' },
+  gov_district: { label: 'District MHO', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/district', badge: 'bg-cyan-700 text-white' },
+  gov_mandal: { label: 'Mandal Officer', icon: <Building2 className="w-3.5 h-3.5" />, path: '/gov/district', badge: 'bg-teal-600 text-white' },
+  phc_officer: { label: 'PHC Officer', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/phc', badge: 'bg-emerald-700 text-white' },
+  chc_officer: { label: 'CHC Officer', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/phc', badge: 'bg-sky-700 text-white' },
+  public_health: { label: 'Public Health', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/gov/state', badge: 'bg-indigo-700 text-white' },
+  asha: { label: 'ASHA Worker', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/asha', badge: 'bg-rose-600 text-white' },
+  anm: { label: 'ANM Worker', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/asha', badge: 'bg-pink-600 text-white' },
+  gov_pharmacy: { label: 'Govt Pharmacy', icon: <Pill className="w-3.5 h-3.5" />, path: '/pharmacy/admin', badge: 'bg-emerald-700 text-white' },
+  gov_grievance: { label: 'Grievances', icon: <ClipboardList className="w-3.5 h-3.5" />, path: '/gov/grievances', badge: 'bg-amber-700 text-white' },
+  gov_auditor: { label: 'Govt Auditor', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/admin/audit', badge: 'bg-slate-700 text-white' },
+  gov_emergency: { label: 'EMS Officer', icon: <Siren className="w-3.5 h-3.5" />, path: '/emergency/control-room', badge: 'bg-red-700 text-white' },
 };
 
 export const Navbar: React.FC = () => {

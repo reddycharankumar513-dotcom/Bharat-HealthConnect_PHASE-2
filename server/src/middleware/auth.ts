@@ -94,6 +94,12 @@ export interface AuthUser {
   pharmacyId?: string | null;
   laboratoryId?: string | null;
   supplierId?: string | null;
+  scopeState?: string | null;
+  scopeDistrict?: string | null;
+  scopeMandal?: string | null;
+  scopeVillage?: string | null;
+  scopeFacilityId?: string | null;
+  jurisdictionLevel?: string | null;
   permissions: string[];
 }
 
@@ -154,7 +160,15 @@ export const authenticateToken = async (
         status: true,
         fullName: true,
         organizationId: true,
-        branchId: true
+        branchId: true,
+        state: true,
+        city: true,
+        scopeState: true,
+        scopeDistrict: true,
+        scopeMandal: true,
+        scopeVillage: true,
+        scopeFacilityId: true,
+        jurisdictionLevel: true
       }
     });
 
@@ -246,6 +260,12 @@ export const authenticateToken = async (
       pharmacyId,
       laboratoryId,
       supplierId,
+      scopeState: user.scopeState || user.state || null,
+      scopeDistrict: user.scopeDistrict || user.city || null,
+      scopeMandal: user.scopeMandal || null,
+      scopeVillage: user.scopeVillage || null,
+      scopeFacilityId: user.scopeFacilityId || null,
+      jurisdictionLevel: user.jurisdictionLevel || null,
       permissions: mergedPerms
     };
 
@@ -469,3 +489,50 @@ export const requirePatientConsent = (
     next();
   };
 };
+
+export interface JurisdictionTarget {
+  state?: string | null;
+  district?: string | null;
+  mandal?: string | null;
+  facilityId?: string | null;
+}
+
+/**
+ * Attribute-based geographical jurisdiction check for Government & Rural Healthcare roles.
+ * Ensures State, District, Mandal, and Facility officers cannot access out-of-jurisdiction data.
+ */
+export function hasJurisdictionAccess(user: AuthUser, target: JurisdictionTarget): boolean {
+  const roles = user.roles?.length ? user.roles : [user.role];
+  const fullNationalAccess = ['CENTRAL_ADMIN', 'NATIONAL_HEALTH_ADMIN', 'GOVT_HEALTHCARE_AUDITOR'].some((r) => roles.includes(r));
+  if (fullNationalAccess) return true;
+
+  const norm = (s?: string | null) => String(s || '').trim().toLowerCase();
+
+  if (['STATE_HEALTH_ADMIN', 'PUBLIC_HEALTH_OFFICER', 'GOVT_PHARMACY_ADMIN', 'GOVT_GRIEVANCE_OFFICER', 'EMERGENCY_COORDINATION_OFFICER'].some((r) => roles.includes(r))) {
+    if (!user.scopeState || !target.state) return true;
+    return norm(user.scopeState) === norm(target.state);
+  }
+
+  if (['DISTRICT_MHO', 'DISTRICT_HEALTH_ADMIN'].some((r) => roles.includes(r))) {
+    if (user.scopeState && target.state && norm(user.scopeState) !== norm(target.state)) return false;
+    if (user.scopeDistrict && target.district && norm(user.scopeDistrict) !== norm(target.district)) return false;
+    return true;
+  }
+
+  if (roles.includes('MANDAL_HEALTH_OFFICER')) {
+    if (user.scopeState && target.state && norm(user.scopeState) !== norm(target.state)) return false;
+    if (user.scopeDistrict && target.district && norm(user.scopeDistrict) !== norm(target.district)) return false;
+    if (user.scopeMandal && target.mandal && norm(user.scopeMandal) !== norm(target.mandal)) return false;
+    return true;
+  }
+
+  if (['PHC_MEDICAL_OFFICER', 'CHC_MEDICAL_OFFICER', 'ASHA_WORKER', 'ANM_WORKER'].some((r) => roles.includes(r))) {
+    if (user.scopeState && target.state && norm(user.scopeState) !== norm(target.state)) return false;
+    if (user.scopeDistrict && target.district && norm(user.scopeDistrict) !== norm(target.district)) return false;
+    if (user.scopeMandal && target.mandal && norm(user.scopeMandal) !== norm(target.mandal)) return false;
+    if (user.scopeFacilityId && target.facilityId && user.scopeFacilityId !== target.facilityId) return false;
+    return true;
+  }
+
+  return false;
+}

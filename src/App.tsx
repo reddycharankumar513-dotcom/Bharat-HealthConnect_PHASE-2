@@ -117,6 +117,13 @@ import { MedicalVisionDashboard } from './pages/ai/MedicalVisionDashboard';
 import { PredictiveAnalyticsDashboard } from './pages/admin/PredictiveAnalyticsDashboard';
 import { MaintenanceHousekeepingDashboard } from './pages/hospital/MaintenanceHousekeepingDashboard';
 import { SupportGrievanceDashboard } from './pages/public/SupportGrievanceDashboard';
+import { NationalCommandPage } from './pages/government/NationalCommandPage';
+import { StateCommandPage } from './pages/government/StateCommandPage';
+import { DistrictMandalCommandPage } from './pages/government/DistrictMandalCommandPage';
+import { RuralPhcPortalPage } from './pages/government/RuralPhcPortalPage';
+import { AshaWorkerWorkspace } from './pages/government/AshaWorkerWorkspace';
+import { GovGrievancesAndFeedbackPage } from './pages/government/GovGrievancesAndFeedbackPage';
+import { GovMonitoringAndIntegrationsPage } from './pages/government/GovMonitoringAndIntegrationsPage';
 
 export const App: React.FC = () => {
   return (
@@ -256,6 +263,51 @@ export const App: React.FC = () => {
             <Route path="/admin/integrations" element={<ApiIntegrationsPage />} />
             <Route path="/admin/ai-insights" element={<AIInsightsHubPage />} />
             <Route path="/hospital/ai-insights" element={<AIInsightsHubPage />} />
+
+            {/* Government Healthcare Governance, Rural PHC & ASHA Hierarchy */}
+            <Route
+              path="/gov/national"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'gov_national', 'gov_state', 'public_health', 'gov_grievance', 'gov_auditor', 'gov_pharmacy', 'gov_emergency']}>
+                  <NationalCommandPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/gov/state"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'gov_national', 'gov_state', 'gov_district', 'gov_mandal', 'public_health', 'gov_grievance', 'gov_auditor', 'gov_pharmacy', 'gov_emergency']}>
+                  <StateCommandPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/gov/district"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'gov_national', 'gov_state', 'gov_district', 'gov_mandal', 'phc_officer', 'chc_officer', 'public_health', 'hospital']}>
+                  <DistrictMandalCommandPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/gov/phc"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'gov_national', 'gov_state', 'gov_district', 'gov_mandal', 'phc_officer', 'chc_officer', 'hospital']}>
+                  <DistrictMandalCommandPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/gov/rural" element={<RuralPhcPortalPage />} />
+            <Route
+              path="/asha"
+              element={
+                <ProtectedRoute allowedRoles={['asha', 'anm', 'phc_officer', 'chc_officer', 'gov_district', 'gov_mandal', 'admin']}>
+                  <AshaWorkerWorkspace />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/gov/grievances" element={<GovGrievancesAndFeedbackPage />} />
+            <Route path="/gov/monitoring" element={<GovMonitoringAndIntegrationsPage />} />
 
             {/* Shared Utility */}
             <Route path="/assistant" element={<MultiAgentAssistantPage />} />

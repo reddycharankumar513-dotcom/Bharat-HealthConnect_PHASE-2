@@ -37,6 +37,19 @@ export const DemoModeBanner: React.FC = () => {
     blood_bank: { label: 'Blood Bank', icon: <Droplets className="w-3.5 h-3.5" />, path: '/blood-bank', color: 'bg-red-600 text-white' },
     insurance: { label: 'Insurance', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/insurance', color: 'bg-emerald-600 text-white' },
     admin: { label: 'Central Admin', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/admin', color: 'bg-purple-500 text-white' },
+    gov_national: { label: 'National Gov', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/gov/national', color: 'bg-blue-700 text-white' },
+    gov_state: { label: 'AP State Gov', icon: <Building2 className="w-3.5 h-3.5" />, path: '/gov/state', color: 'bg-teal-700 text-white' },
+    gov_district: { label: 'District MHO', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/district', color: 'bg-cyan-700 text-white' },
+    gov_mandal: { label: 'Mandal Officer', icon: <Building2 className="w-3.5 h-3.5" />, path: '/gov/district', color: 'bg-teal-600 text-white' },
+    phc_officer: { label: 'PHC Officer', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/phc', color: 'bg-emerald-700 text-white' },
+    chc_officer: { label: 'CHC Officer', icon: <Stethoscope className="w-3.5 h-3.5" />, path: '/gov/phc', color: 'bg-sky-700 text-white' },
+    public_health: { label: 'Public Health', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/gov/state', color: 'bg-indigo-700 text-white' },
+    asha: { label: 'ASHA Worker', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/asha', color: 'bg-rose-600 text-white' },
+    anm: { label: 'ANM Worker', icon: <HeartPulse className="w-3.5 h-3.5" />, path: '/asha', color: 'bg-pink-600 text-white' },
+    gov_pharmacy: { label: 'Govt Pharmacy', icon: <Pill className="w-3.5 h-3.5" />, path: '/pharmacy/admin', color: 'bg-emerald-700 text-white' },
+    gov_grievance: { label: 'Grievances', icon: <ClipboardList className="w-3.5 h-3.5" />, path: '/gov/grievances', color: 'bg-amber-700 text-white' },
+    gov_auditor: { label: 'Govt Auditor', icon: <ShieldCheck className="w-3.5 h-3.5" />, path: '/admin/audit', color: 'bg-slate-700 text-white' },
+    gov_emergency: { label: 'EMS Officer', icon: <Siren className="w-3.5 h-3.5" />, path: '/emergency/control-room', color: 'bg-red-700 text-white' },
   };
 
   const handleRoleSwitch = (role: UserRole) => {

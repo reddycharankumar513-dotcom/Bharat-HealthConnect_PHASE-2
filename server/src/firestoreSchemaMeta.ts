@@ -3979,5 +3979,464 @@ export const FIRESTORE_SCHEMA_META: Record<string, FirestoreModelMeta> = {
     "compoundUniques": [],
     "belongsTo": {},
     "hasMany": {}
+  },
+  "governmentOrganization": {
+    "modelName": "GovernmentOrganization",
+    "collection": "governmentOrganizations",
+    "defaults": { "level": "STATE", "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "administrativeJurisdiction": {
+    "modelName": "AdministrativeJurisdiction",
+    "collection": "administrativeJurisdictions",
+    "defaults": { "level": "DISTRICT", "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "governmentUser": {
+    "modelName": "GovernmentUser",
+    "collection": "governmentUsers",
+    "defaults": { "status": "ACTIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["userId"],
+    "compoundUniques": [],
+    "belongsTo": { "user": { "targetModel": "user", "fkField": "userId", "targetKey": "id" } },
+    "hasMany": {}
+  },
+  "governmentRoleAssignment": {
+    "modelName": "GovernmentRoleAssignment",
+    "collection": "governmentRoleAssignments",
+    "defaults": { "active": true, "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "stateRecord": {
+    "modelName": "StateRecord",
+    "collection": "states",
+    "defaults": { "country": "IN", "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "districtRecord": {
+    "modelName": "DistrictRecord",
+    "collection": "districts",
+    "defaults": { "isPilotDistrict": false, "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "mandalRecord": {
+    "modelName": "MandalRecord",
+    "collection": "mandals",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "villageRecord": {
+    "modelName": "VillageRecord",
+    "collection": "villages",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": ["code"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "healthcareFacility": {
+    "modelName": "HealthcareFacility",
+    "collection": "healthcareFacilities",
+    "defaults": { "verificationStatus": "VERIFIED_SYNTHETIC_DEMO", "isActive": true, "isSyntheticDemo": true },
+    "uniqueFields": ["facilityCode"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "primaryHealthCentre": {
+    "modelName": "PrimaryHealthCentre",
+    "collection": "primaryHealthCentres",
+    "defaults": { "is24x7": true, "verificationStatus": "VERIFIED_SYNTHETIC_DEMO", "isSyntheticDemo": true },
+    "uniqueFields": ["facilityId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "communityHealthCentre": {
+    "modelName": "CommunityHealthCentre",
+    "collection": "communityHealthCentres",
+    "defaults": { "hasEmergencyStabilization": true, "verificationStatus": "VERIFIED_SYNTHETIC_DEMO", "isSyntheticDemo": true },
+    "uniqueFields": ["facilityId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "facilityCapability": {
+    "modelName": "FacilityCapability",
+    "collection": "facilityCapabilities",
+    "defaults": { "available": true, "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "facilityAvailability": {
+    "modelName": "FacilityAvailability",
+    "collection": "facilityAvailability",
+    "defaults": { "operationalStatus": "OPERATIONAL", "isSyntheticDemo": true },
+    "uniqueFields": ["facilityId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "facilityVerification": {
+    "modelName": "FacilityVerification",
+    "collection": "facilityVerification",
+    "defaults": { "status": "VERIFIED_SYNTHETIC_DEMO", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "communityHealthWorker": {
+    "modelName": "CommunityHealthWorker",
+    "collection": "communityHealthWorkers",
+    "defaults": { "workerType": "ASHA", "status": "ACTIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["userId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "ruralHealthcareRequest": {
+    "modelName": "RuralHealthcareRequest",
+    "collection": "ruralHealthcareRequests",
+    "defaults": { "status": "REQUEST_CREATED", "escalationLevel": 0, "isSyntheticDemo": true },
+    "uniqueFields": ["requestNumber"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "phcAlert": {
+    "modelName": "PhcAlert",
+    "collection": "phcAlerts",
+    "defaults": { "status": "ALERT_SENT", "deliveryChannel": "IN_APP", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "phcAcknowledgement": {
+    "modelName": "PhcAcknowledgement",
+    "collection": "phcAcknowledgements",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "healthcareReferral": {
+    "modelName": "HealthcareReferral",
+    "collection": "healthcareReferrals",
+    "defaults": { "status": "REFERRED", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "communityHealthVisit": {
+    "modelName": "CommunityHealthVisit",
+    "collection": "communityHealthVisits",
+    "defaults": { "visitStatus": "SCHEDULED", "syncStatus": "SYNCED", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "ruralRequestEscalation": {
+    "modelName": "RuralRequestEscalation",
+    "collection": "ruralRequestEscalations",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "operationalEvent": {
+    "modelName": "OperationalEvent",
+    "collection": "operationalEvents",
+    "defaults": { "processed": true, "isSyntheticDemo": true },
+    "uniqueFields": ["idempotencyKey"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "eventOutbox": {
+    "modelName": "EventOutbox",
+    "collection": "eventOutbox",
+    "defaults": { "status": "PENDING", "retryCount": 0, "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "healthcareAlert": {
+    "modelName": "HealthcareAlert",
+    "collection": "healthcareAlerts",
+    "defaults": { "severity": "MEDIUM", "status": "OPEN", "deliveryStatus": "DELIVERED_IN_APP", "isSyntheticDemo": true },
+    "uniqueFields": ["alertNumber"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "alertAssignment": {
+    "modelName": "AlertAssignment",
+    "collection": "alertAssignments",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "alertDelivery": {
+    "modelName": "AlertDelivery",
+    "collection": "alertDeliveries",
+    "defaults": { "status": "DELIVERED_IN_APP", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "alertAcknowledgement": {
+    "modelName": "AlertAcknowledgement",
+    "collection": "alertAcknowledgements",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "alertEscalation": {
+    "modelName": "AlertEscalation",
+    "collection": "alertEscalations",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "moduleHealthStatus": {
+    "modelName": "ModuleHealthStatus",
+    "collection": "moduleHealthStatus",
+    "defaults": { "status": "OPERATIONAL", "freshness": "LIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["moduleId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "feedbackTemplate": {
+    "modelName": "FeedbackTemplate",
+    "collection": "feedbackTemplates",
+    "defaults": { "active": true, "isSyntheticDemo": true },
+    "uniqueFields": ["moduleId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "serviceFeedback": {
+    "modelName": "ServiceFeedback",
+    "collection": "serviceFeedback",
+    "defaults": { "rating": 5, "language": "en", "isAnonymous": false, "isSyntheticDemo": true },
+    "uniqueFields": ["feedbackNumber"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "feedbackAnalysis": {
+    "modelName": "FeedbackAnalysis",
+    "collection": "feedbackAnalysis",
+    "defaults": { "sentiment": "POSITIVE", "humanReviewed": false, "isSyntheticDemo": true },
+    "uniqueFields": ["feedbackId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "grievance": {
+    "modelName": "Grievance",
+    "collection": "grievances",
+    "defaults": { "status": "SUBMITTED", "currentTier": "DEPARTMENT", "isSyntheticDemo": true },
+    "uniqueFields": ["grievanceNumber"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "grievanceAssignment": {
+    "modelName": "GrievanceAssignment",
+    "collection": "grievanceAssignments",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "grievanceEscalation": {
+    "modelName": "GrievanceEscalation",
+    "collection": "grievanceEscalations",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "correctiveAction": {
+    "modelName": "CorrectiveAction",
+    "collection": "correctiveActions",
+    "defaults": { "status": "IN_PROGRESS", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "resolutionFeedback": {
+    "modelName": "ResolutionFeedback",
+    "collection": "resolutionFeedback",
+    "defaults": { "satisfied": true, "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "facilityMetric": {
+    "modelName": "FacilityMetric",
+    "collection": "facilityMetrics",
+    "defaults": { "freshness": "LIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["facilityId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "districtMetric": {
+    "modelName": "DistrictMetric",
+    "collection": "districtMetrics",
+    "defaults": { "freshness": "LIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["districtId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "stateMetric": {
+    "modelName": "StateMetric",
+    "collection": "stateMetrics",
+    "defaults": { "freshness": "LIVE", "isSyntheticDemo": true },
+    "uniqueFields": ["stateId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "nationalMetric": {
+    "modelName": "NationalMetric",
+    "collection": "nationalMetrics",
+    "defaults": { "freshness": "LIVE", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "resourceAvailability": {
+    "modelName": "ResourceAvailability",
+    "collection": "resourceAvailability",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "publicHealthSignal": {
+    "modelName": "PublicHealthSignal",
+    "collection": "publicHealthSignals",
+    "defaults": { "reviewStatus": "SIGNAL_PENDING_PUBLIC_HEALTH_REVIEW", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "forecastingResult": {
+    "modelName": "ForecastingResult",
+    "collection": "forecastingResults",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "reportingSnapshot": {
+    "modelName": "ReportingSnapshot",
+    "collection": "reportingSnapshots",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "governmentAuditLog": {
+    "modelName": "GovernmentAuditLog",
+    "collection": "governmentAuditLogs",
+    "defaults": { "outcome": "SUCCESS", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "notificationPreference": {
+    "modelName": "NotificationPreference",
+    "collection": "notificationPreferences",
+    "defaults": { "inAppEnabled": true, "smsEnabled": false, "pushEnabled": false, "isSyntheticDemo": true },
+    "uniqueFields": ["userId"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "databaseUsageMetric": {
+    "modelName": "DatabaseUsageMetric",
+    "collection": "databaseUsageMetrics",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "systemHealthMetric": {
+    "modelName": "SystemHealthMetric",
+    "collection": "systemHealthMetrics",
+    "defaults": { "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "integrationStatus": {
+    "modelName": "IntegrationStatus",
+    "collection": "integrationStatus",
+    "defaults": { "status": "NOT_CONFIGURED", "isSyntheticDemo": true },
+    "uniqueFields": ["integrationKey"],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
+  },
+  "dataQualityIssue": {
+    "modelName": "DataQualityIssue",
+    "collection": "dataQualityIssues",
+    "defaults": { "status": "OPEN", "isSyntheticDemo": true },
+    "uniqueFields": [],
+    "compoundUniques": [],
+    "belongsTo": {},
+    "hasMany": {}
   }
 };

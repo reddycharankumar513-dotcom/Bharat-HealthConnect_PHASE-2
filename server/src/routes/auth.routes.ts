@@ -164,7 +164,13 @@ router.post('/login', async (req, res): Promise<void> => {
         hospitalId,
         pharmacyId,
         laboratoryId,
-        supplierId
+        supplierId,
+        scopeState: user.scopeState || user.state || null,
+        scopeDistrict: user.scopeDistrict || user.city || null,
+        scopeMandal: user.scopeMandal || null,
+        scopeVillage: user.scopeVillage || null,
+        scopeFacilityId: user.scopeFacilityId || null,
+        jurisdictionLevel: user.jurisdictionLevel || null
       }
     });
   } catch (error: any) {
@@ -517,7 +523,13 @@ router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Resp
         state: true,
         abhaId: true,
         organizationId: true,
-        branchId: true
+        branchId: true,
+        scopeState: true,
+        scopeDistrict: true,
+        scopeMandal: true,
+        scopeVillage: true,
+        scopeFacilityId: true,
+        jurisdictionLevel: true
       }
     });
 
@@ -544,7 +556,13 @@ router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Resp
         hospitalId: req.user!.hospitalId,
         pharmacyId: req.user!.pharmacyId,
         laboratoryId: req.user!.laboratoryId,
-        supplierId: req.user!.supplierId
+        supplierId: req.user!.supplierId,
+        scopeState: user.scopeState || req.user!.scopeState || user.state || null,
+        scopeDistrict: user.scopeDistrict || req.user!.scopeDistrict || user.city || null,
+        scopeMandal: user.scopeMandal || req.user!.scopeMandal || null,
+        scopeVillage: user.scopeVillage || req.user!.scopeVillage || null,
+        scopeFacilityId: user.scopeFacilityId || req.user!.scopeFacilityId || null,
+        jurisdictionLevel: user.jurisdictionLevel || req.user!.jurisdictionLevel || null
       },
       permissions: req.user!.permissions,
       redirectUrl: getRedirectUrlForRole(user.role)

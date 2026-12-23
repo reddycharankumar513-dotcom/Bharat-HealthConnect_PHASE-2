@@ -15,7 +15,8 @@
     "seed:demo": "tsx src/seeds/index.ts --profile=minimal",
     "seed:validate": "tsx src/seeds/index.ts --validate",
     "seed:status": "tsx src/seeds/index.ts --status",
-    "test": "tsx --test src/tests/integration.test.ts src/tests/phase2.test.ts",
+    "test": "tsx --test src/tests/integration.test.ts src/tests/phase2.test.ts src/tests/government.test.ts",
+    "test:gov": "tsx --test src/tests/government.test.ts",
     "test:phase2": "tsx --test src/tests/phase2.test.ts",
     "test:coverage": "node --test --experimental-test-coverage dist/tests/*.test.js",
     "eval30": "tsx src/tests/eval30.ts"

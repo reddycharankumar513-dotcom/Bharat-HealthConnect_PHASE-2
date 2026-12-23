@@ -43,6 +43,11 @@ Status legend:
 | 26 | Predictive Healthcare Analytics | `HOSPITAL_ADMIN`, `CENTRAL_ADMIN`, `PHARMACY_ADMIN`, `LAB_ADMIN` | `/analytics` | Complete | Admission & resource forecasting with 95% confidence bounds, MAE/RMSE metrics & explicit synthetic/insufficient-data notices. |
 | 27 | Maintenance & Housekeeping | `HOSPITAL_ADMIN`, `STAFF`, `NURSE` | `/maintenance` | Complete | Equipment preventive calibration, bed cleaning verification gate & CBWTF bio-waste manifests. |
 | 28 | Support & Grievance Redressal | All Roles | `/support` | Complete | Ticket creation, priority/SLA escalation, hospital grievances & resolution audit trail. |
+| 29 | National Healthcare Command Centre | `NATIONAL_HEALTH_ADMIN`, `STATE_HEALTH_ADMIN`, `PUBLIC_HEALTH_OFFICER` | `/gov/national` | Complete | Interactive SVG India state map, state->facility drilldown, strictly PHI-redacted operational aggregates. |
+| 30 | Andhra Pradesh State Command Centre | `STATE_HEALTH_ADMIN`, `DISTRICT_MHO`, `PUBLIC_HEALTH_OFFICER` | `/gov/state` | Complete | District performance, mandal accessibility, recommendations, signals, 7d forecasts & CSV/Excel/PDF exports. |
+| 31 | District, Mandal & PHC Coordination | `DISTRICT_MHO`, `MANDAL_HEALTH_OFFICER`, `PHC_MEDICAL_OFFICER`, `CHC_MEDICAL_OFFICER` | `/gov/district`, `/gov/phc` | Complete | 13-stage rural request lifecycle (Acknowledge, Assign ASHA, Refer CHC, Escalate, Complete) & deduplicated alerts. |
+| 32 | Rural Assistance & ASHA Mobile Workspace | Citizens, `ASHA_WORKER`, `ANM_WORKER` | `/gov/rural`, `/asha` | Complete | Geohash + capability intelligent PHC selection, `108/112` safety banner, 360px field UI & IndexedDB/SQLite offline sync. |
+| 33 | Gov Grievances, Feedback NLP & Observability | `GOVT_GRIEVANCE_OFFICER`, Officers, All Roles | `/gov/grievances`, `/gov/monitoring` | Complete | 5-tier grievance escalation, `en`/`hi`/`te`/code-mixed NLP feedback w/ human override, 28+ module SSE health & honest adapter registry. |
 
 ---
 
